@@ -20,9 +20,9 @@ class StudentResponse(BaseModel):
         from_attributes = True
 
 
-    class StudentUpdate(BaseModel):
-        name: Optional[str] =None
-        age: Optional[int] =None
-        email:Optional[str] =None
+class StudentUpdate(BaseModel):
+    name: Optional[str] =None
+    age: Optional[int] =None
+    email:Optional[str] =None
 
 

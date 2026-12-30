@@ -1,8 +1,7 @@
-from urllib import response
 
 from model.student_model import Student
 from repository.student_repository import StudentRepository
-from service.schema import StudentCreate, StudentResponse
+from service.schema import StudentCreate, StudentResponse, StudentUpdate
 
 
 class StudentService:
@@ -15,21 +14,20 @@ class StudentService:
         return StudentResponse.model_validate(db_response)
 
 
-def get_all_students(self):
-       student_lis = self.repository.get_all_students()
-       response_list = []
-       for student in student_list:
-           response_list.append(StudentResponse.model_validate(student))
-           return response_list
+    def get_all_students(self):
+        student_list = self.repository.get_all_student()
+        response_list = []
+        for student in student_list:
+               response_list.append(StudentResponse.model_validate(student))
+        return response_list
 
 
-   def delete_student(self,student_id:int):
-       self.repository.delete_student(student_id)
-       return "Student Deleted Successfully"
+    def delete_student(self,student_id:int):
+        return self.repository.delete_student(student_id)
 
-   def update_student(self, roll: str, student_payload: StudentUpdate):
-       payload = student_payload.model_dump(exclude_unset=True, exclude_none=True)
-       db_object = self.repository.update_student(roll, payload)
-       return StudentResponse.model_validate(db_object)
+    def update_student(self, roll: str, student_payload: StudentUpdate):
+        payload = student_payload.model_dump(exclude_unset=True, exclude_none=True)
+        db_object = self.repository.update_student(roll, payload)
+        return StudentResponse.model_validate(db_object)
 
 
