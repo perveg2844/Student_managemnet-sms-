@@ -24,8 +24,6 @@ def delete_student(student_id: int):
 
 
 @router.patch("/{roll}", status_code=status.HTTP_200_OK)
-
-
 def update_student(roll: str, student: StudentUpdate):
     service = StudentService()
     return service.update_student(roll,student)
